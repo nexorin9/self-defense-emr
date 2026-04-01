@@ -1,0 +1,163 @@
+{
+  "patient_id": "P002",
+  "patient_name": "李四",
+  "gender": "女",
+  "age": 45,
+  "age_unit": "岁",
+  "admission_date": "2024-03-18T14:20:00",
+  "discharge_date": "2024-03-25T11:00:00",
+  "hospitalization_days": 7,
+  "department": "消化内科",
+  "ward": "消化内科病区",
+  "bed_number": "22床",
+  "admission_diagnosis": "腹痛待查 急性胃炎？",
+  "discharge_diagnosis": "急性糜烂性胃炎 幽门螺杆菌感染",
+  "chief_complaint": "上腹部疼痛伴恶心、呕吐3天",
+  "history_present_illness": "患者3天前进食生冷食物后出现上腹部疼痛，呈烧灼样，伴反酸、嗳气、恶心、呕吐，呕吐物为胃内容物，无呕血、黑便，无发热。曾在外院就诊，予\"奥美拉唑\"治疗，症状无明显缓解，为求进一步诊治来我科。",
+  "past_history": "否认高血压、糖尿病病史；否认冠心病、脑血管疾病病史；否认手术、外伤史；否认药物过敏史。",
+  "personal_history": "平素饮食不规律，偶有饮酒。",
+  "family_history": "父亲有胃炎病史，母亲体健。",
+  "allergy_history": "否认食物及药物过敏史。",
+  "diagnoses": [
+    {
+      "name": "急性糜烂性胃炎",
+      "code": "K29.102",
+      "type": "primary",
+      "diagnosis_type": "primary",
+      "description": "急性胃黏膜病变",
+      "department": "消化内科"
+    },
+    {
+      "name": "幽门螺杆菌感染",
+      "code": "B98.001",
+      "type": "secondary",
+      "diagnosis_type": "secondary",
+      "description": "H.pylori感染",
+      "department": "消化内科"
+    }
+  ],
+  "surgeries": [],
+  "medications": [
+    {
+      "name": "注射用奥美拉唑钠",
+      "dosage": "40mg",
+      "route": "静脉滴注",
+      "frequency": "每日二次",
+      "specification": "40mg/支",
+      "start_date": "2024-03-18",
+      "end_date": "2024-03-20",
+      "duration_days": 2,
+      "doctor": "王小红",
+      "indication": "抑制胃酸分泌"
+    },
+    {
+      "name": "铝碳酸镁片",
+      "dosage": "1g",
+      "route": "口服",
+      "frequency": "每日三次",
+      "specification": "0.5g*20片",
+      "start_date": "2024-03-20",
+      "end_date": "2024-03-25",
+      "duration_days": 5,
+      "doctor": "王小红",
+      "indication": "保护胃黏膜"
+    },
+    {
+      "name": "克拉霉素片",
+      "dosage": "500mg",
+      "route": "口服",
+      "frequency": "每日二次",
+      "specification": "250mg*6片",
+      "start_date": "2024-03-20",
+      "end_date": "2024-03-25",
+      "duration_days": 5,
+      "doctor": "王小红",
+      "indication": "根除幽门螺杆菌"
+    },
+    {
+      "name": "阿莫西林胶囊",
+      "dosage": "1g",
+      "route": "口服",
+      "frequency": "每日二次",
+      "specification": "0.5g*12粒",
+      "start_date": "2024-03-20",
+      "end_date": "2024-03-25",
+      "duration_days": 5,
+      "doctor": "王小红",
+      "indication": "根除幽门螺杆菌"
+    }
+  ],
+  "procedures": [
+    {
+      "name": "胃镜检查",
+      "code": "45.23001",
+      "procedure_date": "2024-03-19T10:00:00",
+      "performer": "王小红",
+      "result": "慢性浅表性胃炎伴糜烂，胃窦为主"
+    }
+  ],
+  "lab_results": [
+    {
+      "test_name": "大便常规+潜血",
+      "value": "潜血阳性",
+      "code": "NCD0501",
+      "unit": "",
+      "reference_range": "阴性",
+      "is_abnormal": true,
+      "test_date": "2024-03-18T16:00:00"
+    },
+    {
+      "test_name": "血常规",
+      "value": "WBC 11.2×10^9/L",
+      "code": "NCD0101",
+      "unit": "×10^9/L",
+      "reference_range": "4-10",
+      "is_abnormal": true,
+      "test_date": "2024-03-18T16:00:00"
+    },
+    {
+      "test_name": "C反应蛋白",
+      "value": "18.5",
+      "code": "NCD0150",
+      "unit": "mg/L",
+      "reference_range": "0-10",
+      "is_abnormal": true,
+      "test_date": "2024-03-18T16:00:00"
+    },
+    {
+      "test_name": "尿素呼气试验",
+      "value": "阳性(+)",
+      "code": "NCD0601",
+      "unit": "",
+      "reference_range": "阴性",
+      "is_abnormal": true,
+      "test_date": "2024-03-19T14:00:00"
+    }
+  ],
+  "physical_examination": {
+    "temperature": 37.2,
+    "pulse": 82,
+    "respiration": 20,
+    "blood_pressure_systolic": 115,
+    "blood_pressure_diastolic": 75,
+    "general": "神志清，精神一般，急性病容，皮肤巩膜无黄染"
+  },
+  "progress_notes": [
+    {
+      "note_type": "入院记录",
+      "content": "患者因上腹部疼痛伴恶心、呕吐入院，入院后完善相关检查，行胃镜示急性糜烂性胃炎，予以抑酸、保护胃黏膜药物治疗，症状好转。",
+      "author": "王小红",
+      "created_at": "2024-03-18T17:00:00",
+      "department": "消化内科"
+    },
+    {
+      "note_type": "日常病程",
+      "content": "患者诉腹痛较前好转，无恶心、呕吐，嘱清淡饮食，继续当前治疗。",
+      "author": "王小红",
+      "created_at": "2024-03-21T09:00:00",
+      "department": "消化内科"
+    }
+  ],
+  "admission_note": "患者因急性胃炎入院，胃镜检查后确诊急性糜烂性胃炎伴HP感染，予对症治疗后好转出院。",
+  "discharge_note": "患者经治疗后腹痛缓解出院，继续口服药物治疗，门诊复查。"
+}

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{report_title}} - {{patient_name}}</title>
+    <link rel="stylesheet" href="../static/report.css">
+</head>
+<body>
+    <div class="report-container">
+        <!-- Header Section -->
+        <header class="report-header">
+            <h1>{{report_title}}</h1>
+            <div class="report-meta">
+                <span class="report-meta-item">患者ID: {{patient_id}}</span>
+                <span class="report-meta-item">姓名: {{patient_name}}</span>
+                <span class="report-meta-item">科室: {{department}}</span>
+                <span class="report-meta-item">生成时间: {{generated_at}}</span>
+            </div>
+        </header>
+
+        <!-- Summary Section -->
+        <section class="summary-section">
+            <h2>执行摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-card-title">总质疑点</div>
+                    <div class="summary-card-value">{{total_challenges}}</div>
+                    <div class="summary-card-subtitle">个潜在问题</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-card-title">整体风险</div>
+                    <div class="summary-card-value">{{overall_risk_label}}</div>
+                    <div class="summary-card-subtitle">{{overall_risk_score}}%</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-card-title">解决率</div>
+                    <div class="summary-card-value">{{resolution_label}}</div>
+                    <div class="summary-card-subtitle">{{resolution_rate}}%</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-card-title">对话轮次</div>
+                    <div class="summary-card-value">{{dialogue_rounds}}</div>
+                    <div class="summary-card-subtitle">轮对话</div>
+                </div>
+            </div>
+            <div class="risk-distribution">
+                <span class="risk-item critical">🔴 严重 {{critical_count}}</span>
+                <span class="risk-item high">🟠 高 {{high_count}}</span>
+                <span class="risk-item medium">🟡 中 {{medium_count}}</span>
+                <span class="risk-item low">🟢 低 {{low_count}}</span>
+            </div>
+        </section>
+
+        <!-- Defense Section -->
+        <section class="report-section" id="defense-section">
+            <h2>自辩护报告</h2>
+
+            <div class="defense-summary">
+                <div class="defense-metrics">
+                    <div class="defense-metric">
+                        <div class="defense-metric-value">{{overall_strength_score}}</div>
+                        <div class="defense-metric-label">辩护强度</div>
+                    </div>
+                    <div class="defense-metric">
+                        <div class="defense-metric-value">{{compliance_coverage}}%</div>
+                        <div class="defense-metric-label">规则覆盖</div>
+                    </div>
+                    <div class="defense-metric">
+                        <div class="defense-metric-value">{{total_arguments}}</div>
+                        <div class="defense-metric-label">论点数量</div>
+                    </div>
+                    <div class="defense-metric">
+                        <div class="defense-metric-value">{{total_rules_reviewed}}</div>
+                        <div class="defense-metric-label">审查规则</div>
+                    </div>
+                </div>
+
+                <p><strong>辩护摘要:</strong> {{defense_summary}}</p>
+            </div>
+
+            {{#if identified_risks}}
+            <div class="defense-summary" style="background-color: #fef3c7;">
+                <h3>识别的风险点</h3>
+                <ul>
+                    {{#each identified_risks}}
+                    <li>{{this}}</li>
+                    {{/each}}
+                </ul>
+            </div>
+            {{/if}}
+
+            {{#if unaddressed_gaps}}
+            <div class="defense-summary" style="background-color: #fee2e2;">
+                <h3>未覆盖的缺口</h3>
+                <ul>
+                    {{#each unaddressed_gaps}}
+                    <li>{{this}}</li>
+                    {{/each}}
+                </ul>
+            </div>
+            {{/if}}
+
+            <h3>详细辩护论点</h3>
+            <div class="arguments-list">
+                {{#each defense_arguments}}
+                <div class="argument-item">
+                    <div class="argument-header">
+                        <span class="argument-type">{{argument_type_label}}</span>
+                        <span class="risk-badge risk-badge--{{strength_level}}" style="font-size: 0.7rem;">
+                            {{strength_score}}
+                        </span>
+                    </div>
+                    <div class="argument-content">{{content}}</div>
+                    {{#if legal_basis}}
+                    <div class="argument-evidence">
+                        <strong>法律依据:</strong>
+                        {{#each legal_basis}}
+                        <div class="evidence-item">
+                            <span class="evidence-type">{{law_name}}</span> {{article}}: {{description}}
+                        </div>
+                        {{/each}}
+                    </div>
+                    {{/if}}
+                    {{#if evidences}}
+                    <div class="argument-evidence">
+                        <strong>支持证据:</strong>
+                        {{#each evidences}}
+                        <div class="evidence-item">
+                            <span class="evidence-type">[{{evidence_type}}]</span> {{description}}
+                            {{#if source}}<span style="color: var(--text-muted);">来源: {{source}}</span>{{/if}}
+                        </div>
+                        {{/each}}
+                    </div>
+                    {{/if}}
+                </div>
+                {{/each}}
+            </div>
+        </section>
+
+        <!-- Challenge Section -->
+        <section class="report-section" id="challenge-section">
+            <h2>质疑点清单</h2>
+
+            <p style="margin-bottom: 16px;">
+                共识别出 <strong>{{total_challenges}}</strong> 个潜在质疑点。
+                整体风险评分: <strong>{{overall_risk_score}}%</strong>
+            </p>
+
+            {{#if compliance_gaps}}
+            <div class="defense-summary" style="background-color: #fef3c7; margin-bottom: 16px;">
+                <h3>合规缺口</h3>
+                <ul>
+                    {{#each compliance_gaps}}
+                    <li>{{this}}</li>
+                    {{/each}}
+                </ul>
+            </div>
+            {{/if}}
+
+            <div class="challenges-list">
+                {{#each challenges}}
+                <div class="challenge-item {{risk_level}}">
+                    <div class="challenge-header">
+                        <span class="challenge-title">{{title}}</span>
+                        <div class="challenge-meta">
+                            <span class="type-badge">{{challenge_type_label}}</span>
+                            <span class="risk-badge risk-badge--{{risk_level}}">{{risk_label}}</span>
+                            <span class="status-badge" style="background-color: {{status_color}}; color: white;">
+                                {{status_label}}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="challenge-content">{{content}}</div>
+
+                    {{#if legal_references}}
+                    <div class="challenge-legal">
+                        {{#each legal_references}}
+                        <div class="legal-reference">
+                            <span class="legal-law">{{law_name}}</span> {{article}}: {{description}}
+                        </div>
+                        {{/each}}
+                    </div>
+                    {{/if}}
+
+                    {{#if evidence_requirements}}
+                    <div class="challenge-evidence">
+                        <strong>所需证据:</strong>
+                        <ul style="margin: 4px 0 0 16px;">
+                            {{#each evidence_requirements}}
+                            <li>{{this}}</li>
+                            {{/each}}
+                        </ul>
+                    </div>
+                    {{/if}}
+
+                    {{#if response_guidance}}
+                    <div class="challenge-guidance">
+                        <div class="guidance-title">回应建议</div>
+                        <ul style="margin: 4px 0 0 16px;">
+                            {{#each response_guidance}}
+                            <li>{{this}}</li>
+                            {{/each}}
+                        </ul>
+                    </div>
+                    {{/if}}
+                </div>
+                {{/each}}
+            </div>
+        </section>
+
+        <!-- Dialogue Section -->
+        {{#if has_dialogue}}
+        <section class="report-section" id="dialogue-section">
+            <h2>三轮对话记录</h2>
+
+            <div class="defense-summary">
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-card-title">总轮次</div>
+                        <div class="summary-card-value">{{total_dialogue_rounds}}</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card-title">总消息</div>
+                        <div class="summary-card-value">{{total_turns}}</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card-title">解决率</div>
+                        <div class="summary-card-value">{{dialogue_resolution_rate}}%</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card-title">最终裁定</div>
+                        <div class="summary-card-value">{{final_verdict_label}}</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>评分概览</h3>
+            {{dialogue_timeline_summary}}
+
+            <h3>详细对话记录</h3>
+            {{dialogue_timeline_detail}}
+        </section>
+        {{/if}}
+
+        <!-- Metadata Section -->
+        <section class="metadata-section">
+            <h3>分析元数据</h3>
+            <div class="metadata-grid">
+                <div class="metadata-item">
+                    <span class="metadata-label">审查规则数</span>
+                    <span class="metadata-value">{{total_rules_reviewed}}</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">生成辩护论点</span>
+                    <span class="metadata-value">{{total_arguments_generated}}</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">对话轮次</span>
+                    <span class="metadata-value">{{dialogue_rounds}}</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donate Section -->
+        <section class="donate-section">
+            <h3>支持作者</h3>
+            <p>如果您觉得这个项目对您有帮助，欢迎打赏支持！</p>
+            <p>Wechat: gdgdmp</p>
+            <img src="../buymeacoffee.png" alt="Buy Me a Coffee" class="donate-image">
+            <p><strong>Buy me a coffee (crypto)</strong></p>
+            <table class="crypto-table">
+                <thead>
+                    <tr>
+                        <th>币种</th>
+                        <th>地址</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>BTC</td>
+                        <td><code>bc1qc0f5tv577z7yt59tw8sqaq3tey98xehy32frzd</code></td>
+                    </tr>
+                    <tr>
+                        <td>ETH / USDT</td>
+                        <td><code>0x3b7b6c47491e4778157f0756102f134d05070704</code></td>
+                    </tr>
+                    <tr>
+                        <td>SOL</td>
+                        <td><code>6Xuk373zc6x6XWcAAuqvbWW92zabJdCmN3CSwpsVM6sd</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Footer -->
+        <footer class="report-footer">
+            <p>本报告由病历自辩护生成与审查系统自动生成</p>
+            <p class="disclaimer">免责声明: 本报告仅供参考，实际合规性判断应以官方审查结论为准。</p>
+        </footer>
+    </div>
+
+    <!-- Collapsible Script -->
+    <script>
+    function toggleCollapse(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (section) {
+            section.classList.toggle('open');
+            const icon = section.querySelector('.collapsible-icon');
+            if (icon) {
+                icon.classList.toggle('icon-expanded');
+                icon.classList.toggle('icon-collapsed');
+                icon.textContent = section.classList.contains('open') ? '▼' : '▶';
+            }
+        }
+    }
+
+    function toggleAccordion(accordionId, sectionId) {
+        const accordion = document.getElementById(accordionId);
+        if (!accordion) return;
+
+        const allowMultiple = accordion.dataset.allowMultiple === 'true';
+
+        if (!allowMultiple) {
+            accordion.querySelectorAll('.accordion-content').forEach(content => {
+                if (content.id !== sectionId) {
+                    content.hidden = true;
+                    const btn = document.getElementById(content.id.replace('-content', '-btn'));
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+            accordion.querySelectorAll('.accordion-icon').forEach(icon => {
+                icon.textContent = '▶';
+            });
+        }
+
+        const section = document.getElementById(sectionId);
+        const btn = document.getElementById(sectionId + '-btn');
+        const icon = btn ? btn.querySelector('.accordion-icon') : null;
+
+        if (section) {
+            const isHidden = section.hidden;
+            section.hidden = !isHidden;
+            if (btn) btn.setAttribute('aria-expanded', String(isHidden).toLowerCase());
+            if (icon) icon.textContent = isHidden ? '▼' : '▶';
+        }
+    }
+
+    function openTab(tabId, tabIndex) {
+        document.querySelectorAll(`#${tabId} .tab-button`).forEach(btn => {
+            btn.classList.remove('active');
+        });
+        document.querySelectorAll(`#${tabId} .tab-content`).forEach(content => {
+            content.classList.remove('active');
+        });
+
+        const btn = document.getElementById(`${tabId}-btn-${tabIndex}`);
+        const content = document.getElementById(`${tabId}-content-${tabIndex}`);
+        if (btn) btn.classList.add('active');
+        if (content) content.classList.add('active');
+    }
+
+    function toggleExpandList(listId) {
+        const hiddenDiv = document.getElementById(listId + '-hidden');
+        const toggleBtn = document.querySelector(`#${listId} .expand-list-toggle`);
+
+        if (hiddenDiv && toggleBtn) {
+            const isHidden = hiddenDiv.hidden;
+            hiddenDiv.hidden = !isHidden;
+            toggleBtn.textContent = isHidden
+                ? toggleBtn.textContent.replace('▼', '▲').replace('显示其他', '隐藏其他')
+                : toggleBtn.textContent.replace('▲', '▼').replace('隐藏其他', '显示其他');
+        }
+    }
+    </script>
+</body>
+</html>

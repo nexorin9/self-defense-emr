@@ -1,0 +1,226 @@
+{
+  "patient_id": "P003",
+  "patient_name": "王五",
+  "gender": "男",
+  "age": 67,
+  "age_unit": "岁",
+  "admission_date": "2024-03-10T08:45:00",
+  "discharge_date": "2024-03-18T09:30:00",
+  "hospitalization_days": 8,
+  "department": "神经内科",
+  "ward": "神经内科一病区",
+  "bed_number": "8床",
+  "admission_diagnosis": "脑梗死（右侧基底节区）",
+  "discharge_diagnosis": "脑梗死（右侧基底节区）后遗症期 高血压病2级（极高危）",
+  "chief_complaint": "左侧肢体无力、麻木3小时",
+  "history_present_illness": "患者3小时前晨起时突感左侧肢体无力，左手持物不稳，左下肢行走拖曳，伴口角歪斜、言语不清，无头痛、恶心、呕吐，无意识障碍。急诊头颅CT示右侧基底节区低密度灶，以\"脑梗死\"收入院。",
+  "past_history": "高血压病史8年，血压最高180/110mmHg，未规律服药；2型糖尿病史10年，血糖控制欠佳；否认冠心病、脑血管疾病病史；否认药物过敏史。",
+  "personal_history": "吸烟30年，约20支/日；偶有饮酒。",
+  "family_history": "父亲有高血压病、脑梗死病史，母亲有糖尿病病史。",
+  "allergy_history": "否认食物及药物过敏史。",
+  "diagnoses": [
+    {
+      "name": "脑梗死（右侧基底节区）",
+      "code": "I63.902",
+      "type": "primary",
+      "diagnosis_type": "primary",
+      "description": "脑血栓形成",
+      "department": "神经内科"
+    },
+    {
+      "name": "脑梗死后遗症期",
+      "code": "I69.301",
+      "type": "secondary",
+      "diagnosis_type": "secondary",
+      "description": "后遗症期",
+      "department": "神经内科"
+    },
+    {
+      "name": "高血压病2级（极高危）",
+      "code": "I10.x05",
+      "type": "secondary",
+      "diagnosis_type": "secondary",
+      "description": "高血压",
+      "department": "心内科"
+    },
+    {
+      "name": "2型糖尿病",
+      "code": "E11.901",
+      "type": "secondary",
+      "diagnosis_type": "secondary",
+      "description": "糖尿病",
+      "department": "内分泌科"
+    }
+  ],
+  "surgeries": [],
+  "medications": [
+    {
+      "name": "阿司匹林肠溶片",
+      "dosage": "100mg",
+      "route": "口服",
+      "frequency": "每日一次",
+      "specification": "100mg*30片",
+      "start_date": "2024-03-10",
+      "end_date": "2024-03-18",
+      "duration_days": 8,
+      "doctor": "张强",
+      "indication": "抗血小板聚集"
+    },
+    {
+      "name": "硫酸氢氯吡格雷片",
+      "dosage": "75mg",
+      "route": "口服",
+      "frequency": "每日一次",
+      "specification": "75mg*7片",
+      "start_date": "2024-03-10",
+      "end_date": "2024-03-18",
+      "duration_days": 8,
+      "doctor": "张强",
+      "indication": "抗血小板聚集"
+    },
+    {
+      "name": "阿托伐他汀钙片",
+      "dosage": "40mg",
+      "route": "口服",
+      "frequency": "每晚一次",
+      "specification": "20mg*7片",
+      "start_date": "2024-03-10",
+      "end_date": "2024-03-18",
+      "duration_days": 8,
+      "doctor": "张强",
+      "indication": "调脂稳定斑块"
+    },
+    {
+      "name": "丁苯酞软胶囊",
+      "dosage": "0.2g",
+      "route": "口服",
+      "frequency": "每日三次",
+      "specification": "0.1g*9粒",
+      "start_date": "2024-03-10",
+      "end_date": "2024-03-18",
+      "duration_days": 8,
+      "doctor": "张强",
+      "indication": "改善脑循环"
+    },
+    {
+      "name": "硝苯地平控释片",
+      "dosage": "30mg",
+      "route": "口服",
+      "frequency": "每日一次",
+      "specification": "30mg*7片",
+      "start_date": "2024-03-10",
+      "end_date": "2024-03-18",
+      "duration_days": 8,
+      "doctor": "张强",
+      "indication": "降压"
+    },
+    {
+      "name": "甘精胰岛素注射液",
+      "dosage": "20IU",
+      "route": "皮下注射",
+      "frequency": "每晚一次",
+      "specification": "300IU/支",
+      "start_date": "2024-03-10",
+      "end_date": "2024-03-18",
+      "duration_days": 8,
+      "doctor": "张强",
+      "indication": "降糖"
+    }
+  ],
+  "procedures": [
+    {
+      "name": "头颅MRI平扫",
+      "code": "88.95001",
+      "procedure_date": "2024-03-10T11:00:00",
+      "performer": "张强",
+      "result": "右侧基底节区脑梗死"
+    },
+    {
+      "name": "颈动脉彩超",
+      "code": "88.71001",
+      "procedure_date": "2024-03-11T10:00:00",
+      "performer": "张强",
+      "result": "双侧颈动脉粥样硬化伴斑块形成"
+    }
+  ],
+  "lab_results": [
+    {
+      "test_name": "空腹血糖",
+      "value": "9.8",
+      "code": "NCD0001",
+      "unit": "mmol/L",
+      "reference_range": "3.9-6.1",
+      "is_abnormal": true,
+      "test_date": "2024-03-10T09:00:00"
+    },
+    {
+      "test_name": "糖化血红蛋白",
+      "value": "8.5",
+      "code": "NCD0038",
+      "unit": "%",
+      "reference_range": "4-6",
+      "is_abnormal": true,
+      "test_date": "2024-03-10T09:00:00"
+    },
+    {
+      "test_name": "甘油三酯",
+      "value": "2.8",
+      "code": "NCD0041",
+      "unit": "mmol/L",
+      "reference_range": "0.56-1.7",
+      "is_abnormal": true,
+      "test_date": "2024-03-10T09:00:00"
+    },
+    {
+      "test_name": "低密度脂蛋白",
+      "value": "3.9",
+      "code": "NCD0043",
+      "unit": "mmol/L",
+      "reference_range": "0-3.4",
+      "is_abnormal": true,
+      "test_date": "2024-03-10T09:00:00"
+    },
+    {
+      "test_name": "同型半胱氨酸",
+      "value": "18.5",
+      "code": "NCD0060",
+      "unit": "μmol/L",
+      "reference_range": "0-15",
+      "is_abnormal": true,
+      "test_date": "2024-03-10T09:00:00"
+    }
+  ],
+  "physical_examination": {
+    "temperature": 36.5,
+    "pulse": 76,
+    "respiration": 18,
+    "blood_pressure_systolic": 165,
+    "blood_pressure_diastolic": 95,
+    "general": "神志清，精神可，言语欠清，左侧鼻唇沟变浅，伸舌左偏"
+  },
+  "progress_notes": [
+    {
+      "note_type": "入院记录",
+      "content": "患者因脑梗死入院，入院后完善相关检查，给予抗血小板聚集、调脂降压、降糖等对症治疗，患者症状有所改善，病情稳定。",
+      "author": "张强",
+      "created_at": "2024-03-10T16:00:00",
+      "department": "神经内科"
+    },
+    {
+      "note_type": "日常病程",
+      "content": "患者左侧肢体无力较前好转，可独立行走数十米，左上肢可抬举。继续当前治疗方案。",
+      "author": "张强",
+      "created_at": "2024-03-14T09:00:00",
+      "department": "神经内科"
+    },
+    {
+      "note_type": "日常病程",
+      "content": "患者病情稳定，左侧肢体肌力恢复至4级，无明显功能障碍。准予明日出院。",
+      "author": "张强",
+      "created_at": "2024-03-17T09:00:00",
+      "department": "神经内科"
+    }
+  ],
+  "admission_note": "患者因脑梗死入院，入院后给予抗血小板、调脂降压、降糖等对症治疗，住院8天后病情稳定出院。",
+  "discharge_note": "患者脑梗死治疗后恢复良好出院，继续药物治疗，定期复查。"
+}

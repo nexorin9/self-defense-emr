@@ -1,0 +1,33 @@
+{
+  "name": "self-defense-emr",
+  "version": "1.0.0",
+  "description": "病历自辩护生成与审查系统 - Medical Record Self-Defense Generation and Review System",
+  "main": "dist/cli/index.js",
+  "bin": {
+    "sdemr": "bin/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "cli": "node bin/cli.js",
+    "pack": "npm run build && npm pack"
+  },
+  "keywords": [
+    "medical-record",
+    "self-defense",
+    "compliance",
+    "llm",
+    "healthcare"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "inquirer": "^9.2.0"
+  }
+}

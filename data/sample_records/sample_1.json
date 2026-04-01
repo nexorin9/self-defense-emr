@@ -1,0 +1,191 @@
+{
+  "patient_id": "P001",
+  "patient_name": "张三",
+  "gender": "男",
+  "age": 58,
+  "age_unit": "岁",
+  "admission_date": "2024-03-15T09:30:00",
+  "discharge_date": "2024-03-22T10:00:00",
+  "hospitalization_days": 7,
+  "department": "心内科",
+  "ward": "心内科一病区",
+  "bed_number": "15床",
+  "admission_diagnosis": "冠心病 急性下壁心肌梗死",
+  "discharge_diagnosis": "冠心病 急性下壁心肌梗死 心功能I级(Killip分级)",
+  "chief_complaint": "持续性胸闷、胸痛6小时",
+  "history_present_illness": "患者6小时前无明显诱因出现胸闷、胸痛，呈持续性压榨样疼痛，伴大汗淋漓、恶心、呕吐，疼痛向左肩背部放射，休息及含服硝酸甘油症状不缓解，急诊以急性心肌梗死收入院。",
+  "past_history": "高血压病史10年，最高血压160/100mmHg，规律服用降压药；2型糖尿病史5年，血糖控制可；否认脑血管疾病病史；否认药物过敏史。",
+  "personal_history": "吸烟20年，约20支/日；偶有饮酒。",
+  "family_history": "父亲有高血压病、冠心病病史，母亲有糖尿病病史。",
+  "allergy_history": "否认食物及药物过敏史。",
+  "diagnoses": [
+    {
+      "name": "冠心病 急性下壁心肌梗死",
+      "code": "I21.102",
+      "type": "primary",
+      "diagnosis_type": "primary",
+      "description": "急性下壁心肌梗死",
+      "department": "心内科"
+    },
+    {
+      "name": "心功能I级(Killip分级)",
+      "code": "I51.906",
+      "type": "secondary",
+      "diagnosis_type": "secondary",
+      "description": "心功能正常",
+      "department": "心内科"
+    },
+    {
+      "name": "2型糖尿病",
+      "code": "E11.901",
+      "type": "secondary",
+      "diagnosis_type": "secondary",
+      "description": "糖尿病",
+      "department": "内分泌科"
+    }
+  ],
+  "surgeries": [
+    {
+      "name": "冠状动脉造影术+支架植入术",
+      "code": "36.07001",
+      "surgery_type": "emergency",
+      "surgery_date": "2024-03-15T12:00:00",
+      "surgeon": "李明",
+      "assistant": "王芳",
+      "anesthesia": "局部麻醉",
+      "duration_minutes": 60,
+      "level": "三级"
+    }
+  ],
+  "medications": [
+    {
+      "name": "阿司匹林肠溶片",
+      "dosage": "100mg",
+      "route": "口服",
+      "frequency": "每日一次",
+      "specification": "100mg*30片",
+      "start_date": "2024-03-15",
+      "end_date": "2024-03-22",
+      "duration_days": 7,
+      "doctor": "李明",
+      "indication": "抗血小板聚集"
+    },
+    {
+      "name": "硫酸氢氯吡格雷片",
+      "dosage": "75mg",
+      "route": "口服",
+      "frequency": "每日一次",
+      "specification": "75mg*7片",
+      "start_date": "2024-03-15",
+      "end_date": "2024-03-22",
+      "duration_days": 7,
+      "doctor": "李明",
+      "indication": "抗血小板聚集"
+    },
+    {
+      "name": "阿托伐他汀钙片",
+      "dosage": "20mg",
+      "route": "口服",
+      "frequency": "每晚一次",
+      "specification": "20mg*7片",
+      "start_date": "2024-03-15",
+      "end_date": "2024-03-22",
+      "duration_days": 7,
+      "doctor": "李明",
+      "indication": "调脂稳定斑块"
+    },
+    {
+      "name": "低分子肝素钙注射液",
+      "dosage": "4000IU",
+      "route": "皮下注射",
+      "frequency": "每12小时一次",
+      "specification": "4000IU/支",
+      "start_date": "2024-03-15",
+      "end_date": "2024-03-18",
+      "duration_days": 3,
+      "doctor": "李明",
+      "indication": "抗凝"
+    }
+  ],
+  "procedures": [],
+  "lab_results": [
+    {
+      "test_name": "肌钙蛋白I",
+      "value": "12.5",
+      "code": "NCD0228",
+      "unit": "ng/mL",
+      "reference_range": "0-0.04",
+      "is_abnormal": true,
+      "test_date": "2024-03-15T10:00:00"
+    },
+    {
+      "test_name": "肌酸激酶同工酶MB",
+      "value": "128",
+      "code": "NCD0219",
+      "unit": "U/L",
+      "reference_range": "0-25",
+      "is_abnormal": true,
+      "test_date": "2024-03-15T10:00:00"
+    },
+    {
+      "test_name": "肌红蛋白",
+      "value": "385",
+      "code": "NCD0227",
+      "unit": "ng/mL",
+      "reference_range": "0-70",
+      "is_abnormal": true,
+      "test_date": "2024-03-15T10:00:00"
+    },
+    {
+      "test_name": "空腹血糖",
+      "value": "6.8",
+      "code": "NCD0001",
+      "unit": "mmol/L",
+      "reference_range": "3.9-6.1",
+      "is_abnormal": true,
+      "test_date": "2024-03-15T10:00:00"
+    },
+    {
+      "test_name": "糖化血红蛋白",
+      "value": "6.8",
+      "code": "NCD0038",
+      "unit": "%",
+      "reference_range": "4-6",
+      "is_abnormal": true,
+      "test_date": "2024-03-15T10:00:00"
+    }
+  ],
+  "physical_examination": {
+    "temperature": 36.8,
+    "pulse": 68,
+    "respiration": 18,
+    "blood_pressure_systolic": 130,
+    "blood_pressure_diastolic": 85,
+    "general": "神志清，精神可，步入病房，查体合作"
+  },
+  "progress_notes": [
+    {
+      "note_type": "入院记录",
+      "content": "患者因\"持续性胸闷、胸痛6小时\"入院。入院后完善相关检查，急诊行冠脉造影示右冠脉中段完全闭塞，血栓负荷重，予以血栓抽吸后植入支架1枚，术后安返病房。",
+      "author": "李明",
+      "created_at": "2024-03-15T14:00:00",
+      "department": "心内科"
+    },
+    {
+      "note_type": "日常病程",
+      "content": "患者一般状态可，无胸闷、胸痛不适主诉。心肺听诊无异常。继续目前治疗方案。",
+      "author": "李明",
+      "created_at": "2024-03-16T09:00:00",
+      "department": "心内科"
+    },
+    {
+      "note_type": "日常病程",
+      "content": "患者一般状态良好，生命体征平稳，心肺无异常。复查心电图示窦性心律，下壁导联ST段基本恢复。准予明日出院。",
+      "author": "李明",
+      "created_at": "2024-03-21T09:00:00",
+      "department": "心内科"
+    }
+  ],
+  "admission_note": "患者因\"持续性胸闷、胸痛6小时\"入院，诊断为急性下壁心肌梗死，急诊行PCI术，术后恢复良好，7天后出院。",
+  "discharge_note": "患者因急性心肌梗死入院，行PCI术后恢复良好，住院7天出院，出院后继续药物治疗，定期复查。"
+}

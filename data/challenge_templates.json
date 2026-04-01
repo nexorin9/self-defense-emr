@@ -1,0 +1,171 @@
+{
+  "title": "质疑点模板库",
+  "version": "1.0",
+  "description": "覆盖主要质疑类型的模板库，用于生成检查官视角的质疑点清单",
+  "templates": [
+    {
+      "id": "CHAL001",
+      "type": "时效性质疑",
+      "title": "病历记录时效性质疑",
+      "template": "根据《病历书写基本规范》，{record_type}应在{required_time}内完成。病历显示该记录于{actual_time}完成，请问：1)延迟记录的原因是什么？2)延迟期间患者病情是否有变化？3)是否影响了患者的及时诊疗？",
+      "parameters": ["record_type", "required_time", "actual_time"],
+      "risk_level": "medium",
+      "response_guidance": [
+        "说明延迟的客观原因（如抢救优先、急诊手术等）",
+        "提供延迟期间病情观察记录",
+        "说明未影响患者诊疗的证据"
+      ]
+    },
+    {
+      "id": "CHAL002",
+      "type": "完整性质疑",
+      "title": "知情同意书缺失质疑",
+      "template": "病历中未见{procedure_type}的知情同意书。根据《医疗机构管理条例》第三十三条规定，进行手术、特殊检查、特殊治疗时必须签署知情同意书。请提供：1)当时是否已签署知情同意书？2)如未签署，原因是什么？3)是否有替代的告知记录？",
+      "parameters": ["procedure_type"],
+      "risk_level": "high",
+      "response_guidance": [
+        "如已签署但未归档，提供签署时间、地点、见证人证明",
+        "如紧急情况无法签署，提供紧急抢救的客观证据",
+        "补充当时已充分告知的口头证词"
+      ]
+    },
+    {
+      "id": "CHAL003",
+      "type": "一致性质疑",
+      "title": "病历内容前后矛盾",
+      "template": "病程记录中{first_record}记载患者{condition_1}，而{second_record}记载患者{condition_2}，存在明显矛盾。请解释：1)哪份记录更准确？2)导致矛盾的原因是什么？3)是否进行了核实和修正？",
+      "parameters": ["first_record", "condition_1", "second_record", "condition_2"],
+      "risk_level": "high",
+      "response_guidance": [
+        "核实实际情况，提供客观检查结果支持",
+        "说明记录的时间节点和背景",
+        "如为笔误，按规范进行修改说明"
+      ]
+    },
+    {
+      "id": "CHAL004",
+      "type": "合理性质疑",
+      "title": "用药合理性质疑",
+      "template": "患者诊断为{diagnosis}，但医嘱中使用了{drug_name}。根据药品说明书记载，该药适应症为{approved_indications}。请说明：1)使用该药物的具体依据是什么？2)是否有相关指南或专家共识支持？3)是否进行了超说明书用药备案？",
+      "parameters": ["diagnosis", "drug_name", "approved_indications"],
+      "risk_level": "high",
+      "response_guidance": [
+        "提供疾病相关病理生理依据",
+        "引用相关指南或专家共识",
+        "如为超说明书用药，提供审批记录",
+        "提供同类药物比较分析"
+      ]
+    },
+    {
+      "id": "CHAL005",
+      "type": "规范性质疑",
+      "title": "手术安全核查缺失质疑",
+      "template": "手术安全核查表（Time-out Check）记录不完整，缺少{specific_item}。根据《手术安全核查制度》，手术安全核查是强制性要求。请说明：1)该核查环节实际是否执行？2)如已执行但未记录，补充相关证明？3)今后如何避免类似情况？",
+      "parameters": ["specific_item"],
+      "risk_level": "critical",
+      "response_guidance": [
+        "提供手术室监控记录",
+        "提供参与手术人员的工作记录",
+        "说明未记录的客观原因",
+        "展示改进措施"
+      ]
+    },
+    {
+      "id": "CHAL006",
+      "type": "诊断依据质疑",
+      "title": "诊断依据不充分质疑",
+      "template": "主要诊断{diagnosis}的诊断依据不充分。病历中仅提及{symptoms}，但缺乏{required_exams}等客观检查结果支持。请提供：1)该诊断的临床诊断标准依据？2)相关检查结果支持？3)鉴别诊断已排除的依据？",
+      "parameters": ["diagnosis", "symptoms", "required_exams"],
+      "risk_level": "high",
+      "response_guidance": [
+        "提供诊断标准的专家共识或指南",
+        "补充相关检查结果或说明检查时机",
+        "提供鉴别诊断排除依据"
+      ]
+    },
+    {
+      "id": "CHAL007",
+      "type": "收费合规质疑",
+      "title": "医保收费合规性质疑",
+      "template": "医保结算数据显示，患者使用了{charged_items}，但病历医嘱中未见相关记录。存在{issue_type}问题。请说明：1)该项目的实际执行情况？2)收费与医嘱不符的原因？3)是否涉及违规收费？",
+      "parameters": ["charged_items", "issue_type"],
+      "risk_level": "high",
+      "response_guidance": [
+        "提供执行科室的执行记录",
+        "说明医嘱录入与收费的时间差",
+        "提供物价部门收费许可",
+        "如为系统问题，提供技术说明"
+      ]
+    },
+    {
+      "id": "CHAL008",
+      "type": "签名规范性质疑",
+      "title": "病历签名不规范质疑",
+      "template": "病历中存在以下签名问题：1){problem_1}；2){problem_2}。根据《病历书写基本规范》，签名应规范完整。请提供：1)相关人员的执业资格证明？2)实际书写人的说明？3)补办规范签名的手续？",
+      "parameters": ["problem_1", "problem_2"],
+      "risk_level": "medium",
+      "response_guidance": [
+        "提供相关人员执业证书",
+        "说明签名实际情况",
+        "由本人补办确认手续",
+        "提供带教或上级医师证明"
+      ]
+    },
+    {
+      "id": "CHAL009",
+      "type": "DRG合规质疑",
+      "title": "DRG入组合规性质疑",
+      "template": "患者主要诊断{diagnosis}，主要手术{operation}，入组{drg_code}。但根据DRG分组规则，存在{issue}问题，可能影响正确入组。请说明：1)主要诊断选择依据？2)主要手术与诊断的关系？3)其他诊断对分组的影响？",
+      "parameters": ["diagnosis", "operation", "drg_code", "issue"],
+      "risk_level": "high",
+      "response_guidance": [
+        "解释主要诊断选择的临床依据",
+        "说明手术操作与诊断的关系",
+        "提供其他诊断的检查依据",
+        "引用DRG分组方案相关条款"
+      ]
+    },
+    {
+      "id": "CHAL010",
+      "type": "危急值质疑",
+      "title": "危急值处理及时性质疑",
+      "template": "检验科于{report_time}报告危急值{critical_value}，但病程记录显示处理时间为{action_time}，间隔{interval}。根据危急值管理制度，应立即处理。请说明：1)延迟处理的原因？2)延迟期间患者病情变化？3)是否影响了患者预后？",
+      "parameters": ["report_time", "critical_value", "action_time", "interval"],
+      "risk_level": "critical",
+      "response_guidance": [
+        "说明延迟的客观原因",
+        "提供延迟期间的观察记录",
+        "说明未影响患者预后的依据",
+        "提供后续随访证据"
+      ]
+    },
+    {
+      "id": "CHAL011",
+      "type": "病程记录质疑",
+      "title": "病程记录格式化质疑",
+      "template": "该患者病程记录存在严重的格式化（模板化）问题，多处内容与患者个体情况不符，如'{example}'。这种模式化记录方式无法反映患者实际病情变化。请说明：1)是否存在未认真书写的问题？2)实际查房情况如何？3)如何改进？",
+      "parameters": ["example"],
+      "risk_level": "medium",
+      "response_guidance": [
+        "承认模板复制问题",
+        "说明实际查房内容",
+        "提供补充材料（如查房录音、录像）",
+        "展示改进措施"
+      ]
+    },
+    {
+      "id": "CHAL012",
+      "type": "输血合规质疑",
+      "title": "输血前检查缺失质疑",
+      "template": "患者于{transfusion_date}输血，但病历中缺少输血前检查报告（包括乙肝、丙肝、HIV、梅毒等）。根据《医疗机构临床用血管理办法》，输血前必须完成相关检查。请说明：1)当时是否实际进行了检查？2)如已检查但未归档，补充报告？3)如未检查，原因是什么？",
+      "parameters": ["transfusion_date"],
+      "risk_level": "critical",
+      "response_guidance": [
+        "补充检查报告或说明未归档原因",
+        "提供输血科接收记录",
+        "如紧急输血，提供审批记录",
+        "说明改进措施"
+      ]
+    }
+  ]
+}
